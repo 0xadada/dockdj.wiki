@@ -55,7 +55,7 @@ Useful commands for managing configurations
 
 The docker image is stored in a private Docker repo hosted by Docker Hub. For Amazon ECS to access this repo, it must have the authentication credentials. We've uploaded the credentials to an AWS S3 bucket that ECS can access, and ECS uses these credentials to authenticate against Docker hub.
 
-This file is created by running `docker login` with the [naralogics account](https://hub.docker.com/u/naralogics/) credentials (stored in LastPass).
+This file is created by running `docker login` with the correct credentials.
 
 Note:
 * The S3 bucket must be in the same region as the environment
