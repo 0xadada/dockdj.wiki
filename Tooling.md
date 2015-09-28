@@ -6,6 +6,7 @@ check code quality and run automated tests.
 * `./bin/install` - Install (new) development host dependencies.
 * `./bin/image` - Utility to simplify creation and deletion of Docker images.
 * `./bin/stevedore` - Easily start, stop and interact with Docker containers.
+* `./bin/deploy` - Release, publish, deploy & Provision code on Amazon AWS Elastic Beanstalk.
 
 ```
 # ======================================================================
