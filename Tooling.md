@@ -15,9 +15,13 @@ check code quality and run automated tests.
 
 $ gulp connect         # Open browser window for live-reload development
 
+$ bin/stevedore <env> shell       # Return a Bash shell inside the container
+
 $ bin/stevedore <env> build:dev   # Run development build process
 $ bin/stevedore <env> build:prod  # Run production build process
 
 $ bin/stevedore <env> check       # Run code quality tests
+$ bin/stevedore <env> test        # Run code unit testing frameworks
+
 $ bin/stevedore <env> awseb       # Run Amazon Elastic Beanstalk container
 ```
