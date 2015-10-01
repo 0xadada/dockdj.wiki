@@ -53,13 +53,15 @@ Useful commands for managing configurations
 
 ## Authentication with Docker Hub
 
-The docker image is stored in a private Docker repo hosted by Docker Hub. For Amazon ECS to access this repo, it must have the authentication credentials. We've uploaded the credentials to an AWS S3 bucket that ECS can access, and ECS uses these credentials to authenticate against Docker hub.
+The docker image is stored in a public Docker repo hosted by Docker Hub.
+
+If your needs require a private Docker repo, you must configure `dockerrun.aws.json` with authentication credentials in order for Amazon ECS to access this repo. You must upload the credentials to an AWS S3 bucket that ECS can access, and ECS uses these credentials to authenticate against Docker hub.
 
 This file is created by running `docker login` with the correct credentials.
 
 Note:
 * The S3 bucket must be in the same region as the environment
-* The S3 bucket and key are listed in `Dockerrun.aws.json` under "authentication" block
+* The S3 bucket and key are listed in `Dockerrun.aws.json` under "authentication" block (uncomment)
 * ECS and Elastic Beanstalk must have `GetObject` permissions to read from S3
 
 ## Version Numbers
