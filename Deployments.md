@@ -12,9 +12,9 @@ These settings are stored in `~/.aws/config` and `~/.aws/credentials`.
 
 ## Environments
 
-The Elastic Beanstalk CLI is sync'ed with AWS through the settings in the `.elasticbeanstalk/config.yml` file. This file is managed (created/modified) using the `eb init` command. This command sets the default AWS region, application name, Beanstalk platform and credentials to use for communicating with the AWS EB API.
+The Elastic Beanstalk CLI is sync'ed with AWS through the settings in the `.elasticbeanstalk/config.yml` file. This file is managed (created/modified) using the `eb init --profile <name>` command. This command sets the default AWS region, application name, Beanstalk platform and credentials to use for communicating with the AWS EB API.
 
-To switch between multiple AWS accounts, run `eb init --profile <name>` providing the name of the alternate AWS profile as configured in `~/.aws/config`.
+To switch between multiple AWS profiles (aka accounts), run `eb init --profile <name>` providing the name of the alternate AWS profile as configured in `~/.aws/config`.
 
 Review the EB environment in `.elasticbeanstalk/config.global.yml` for the right region-name and settings. This file will be overridden for your environment by writing a `.elasticbeanstalk/config.yml` file which takes precedence.
 
