@@ -1,18 +1,20 @@
 To deploy to Amazon AWS Elastic Beanstalk, there are a few things to check
 before running the deployment process. First, make sure the environment
 variables are configured properly in `.ebextensions/01_envvars.config`.
+The default will work, but `ENV_SECRET_KEY` should certainly be changed.
 
-The user must be authenticated to Amazon AWS with the eb-cli. A file
+Your REPL must be authenticated to Amazon AWS with the eb-cli. A file
 should exist in `~/.aws/config` with the aws key and secret. This can be
 configured by running `aws configure --profile <name>` where <name> is
-the name to give to this AWS profile and the CLI will then prompt you to
-enter your [AWS access keys](http://docs.aws.amazon.com/general/latest/gr/getting-aws-sec-creds.html).
+the name to give to this AWS account and the CLI will then prompt you to
+enter your
+[AWS access keys](http://docs.aws.amazon.com/general/latest/gr/getting-aws-sec-creds.html).
 These settings are stored in `~/.aws/config` and `~/.aws/credentials`.
 
 
 ## Environments
 
-The Elastic Beanstalk CLI is sync'ed with AWS through the settings in the `.elasticbeanstalk/config.yml` file. This file is managed (created/modified) using the `eb init --profile <name>` command. This command sets the default AWS region, application name, Beanstalk platform and credentials to use for communicating with the AWS EB API.
+The Elastic Beanstalk CLI is sync'ed with AWS through the settings in the `.elasticbeanstalk/config.yml` file. This file is managed (created/modified) using the `eb init --profile <name>` command. This command sets the default the AWS region, application name, Beanstalk platform and AWS CLI credentials to use for communicating with the AWS APIs.
 
 To switch between multiple AWS profiles (aka accounts), run `eb init --profile <name>` providing the name of the alternate AWS profile as configured in `~/.aws/config`.
 
@@ -33,10 +35,14 @@ Use this command to create a new environment, optionally from a saved config.
               -r <REGION|us-east1-1,us-west-2> \
               --cfg <PATH|.elasticbeanstalk/saved_configs/blah.cfg.yml>
 
-`eb create blah-blah` - create an environment named "blah-blah"
+For example, you can create a new environment with:
+`eb create dockdj-test-1` - create an environment named "dockdj-test-1"
 
+Make sure to commit any git changes so the deployment contains those changes.
 
-Make sure to commit any git changes so the deployment contains those changes. To open the container in your browser, run `eb open`.
+**After running this command, a dockdj environment will be created and the code deployed to AWS**
+
+To open the container in your browser, run `eb open` and add the `/health` path to the URL to view the health check page.
 
 To check the status of the running instances, run `eb status`. To stop the EB instances, run `eb terminate`.
 
