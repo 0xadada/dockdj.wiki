@@ -2,11 +2,13 @@ These configuration changes are required to run containers from Elastic Beanstal
 
 ## Policies
 
-These policies grant permissions that our roles will utilize. Create these in the Amazon IAM policy editor.
+These policies grant permissions that our roles will utilize. Create these in the Amazon IAM policy editor using the "Create Policy" and "Create Your Own Policy" options.
 
 This policy allows Elastic Beanstalk to run tasks on Amazon Elastic Container Service.
 
-Name: BeanstalkECSAccess
+Policy Name: `BeanstalkECSAccess`
+
+Policy Document:
 
     {
         "Version": "2012-10-17",
@@ -46,6 +48,8 @@ These roles need to be created in the IAM Role console to grant Elastic Beanstal
 
 This role is used by Elastic Beanstalk to use other Amazon AWS resources. Attach the following policies to this role:
 
+Select an "AWS Service Roles" "Amazon EC2" service, and when selecting policies, check the following 2.
+
 Managed policies:
 * BeanstalkECSAccess (Created above)
 * AmazonS3ReadOnlyAccess (Provided by Amazon)
@@ -54,11 +58,17 @@ Managed policies:
 
 This role is used by Elastic Beanstalk to run various services on Amazon AWS.
 
+Select an "AWS Service Roles" "Amazon EC2" service, and when selecting policies, check the following 1.
+
 Managed policies:
 * AmazonS3ReadOnlyAccess
 
+Once created, view the new role, drop down "Inline Policies" and create new custom policy.
+
 Inline policies:
-Name: oneClick_aws-elasticbeanstalk-service-role_1443017321729 
+Policy name: `aws-elasticbeanstalk-service-role`
+
+Policy document:
 
     {
       "Version": "2012-10-17",
