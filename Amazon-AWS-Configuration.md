@@ -1,4 +1,4 @@
-These configuration changes are required to run containers from Elastic Beanstalk.
+These configuration changes are required to run docker containers in Amazon ECS via Elastic Beanstalk. Before you try to deploy Dockdj to AWS, run through these required setup steps to create IAM roles.
 
 ## Policies
 
