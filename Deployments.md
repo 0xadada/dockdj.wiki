@@ -83,7 +83,17 @@ MINOR version number, and not the MAJOR number. Numbers do **NOT** roll
 over after 9. So numbers like 1.2.0, 1.10.10 and 1.100.0 shall be
 anticipated.
 
-## Running a Deployment
+## Running a Development Deployment
+
+When a new set of features are ready to be tested, run the following commands.
+
+1. Run `gulp` to generate build artifacts, and update file references.
+1. Run `./bin/image dev build` to build the production deployment image.
+1. Run `./bin/deploy release dev` to tag the release.
+1. Run `./bin/deploy publish dev` to publish the release branch.
+1. Run `./bin/deploy deploy dev` to deploy the release to development.
+
+## Running a Production Deployment
 
 When a new set of features are ready to be released, and all tests are
 passing, increment the MINOR version number, and run the following commands.
@@ -91,10 +101,10 @@ passing, increment the MINOR version number, and run the following commands.
 e.g. If previous release was 1.9.0, this release will be 1.10.0
 
 1. Run `gulp build` to generate build artifacts, and update file references.
-1. Run `./bin/image prod build` to build the deployment image.
-1. Run `./bin/deploy release 1.10.0` to cut the release.
-1. Run `./bin/deploy publish 1.10.0` to stage-publish the release branches.
-1. Run `./bin/deploy deploy 1.10.0` to deploy the release to production.
+1. Run `./bin/image prod build` to build the production deployment image.
+1. Run `./bin/deploy release prod 1.10.0` to tag the release.
+1. Run `./bin/deploy publish prod 1.10.0` to publish the release branch.
+1. Run `./bin/deploy deploy prod 1.10.0` to deploy the release to production.
 
 ### Patch / Hotfix
 
