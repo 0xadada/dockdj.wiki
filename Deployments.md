@@ -85,18 +85,17 @@ anticipated.
 
 ## Running a Development Deployment
 
-When a new set of features are ready to be tested, run the following commands.
+When a new set of features are ready to be QAed run the following commands. These assume you're deploying a production-ready docker image to an AWS development environment.
 
-1. Run `gulp` to generate build artifacts, and update file references.
-1. Run `./bin/image dev build` to build the production deployment image.
+1. Run `gulp build` to generate build artifacts, and update file references.
+1. Run `./bin/image prod build` to build the production deployment image.
 1. Run `./bin/deploy release dev` to tag the release.
 1. Run `./bin/deploy publish dev` to publish the release branch.
 1. Run `./bin/deploy deploy dev` to deploy the release to development.
 
 ## Running a Production Deployment
 
-When a new set of features are ready to be released, and all tests are
-passing, increment the MINOR version number, and run the following commands.
+When a new set of features are ready to be released, and all tests are passing, increment the MINOR version number, and run the following commands. These assume you're deploying a production-ready docker image to an AWS production environment.
 
 e.g. If previous release was 1.9.0, this release will be 1.10.0
 
